@@ -1,250 +1,249 @@
-%% start of file `template.tex'.
-%% Copyright 2006-2013 Xavier Danaux (xdanaux@gmail.com).
-%
-% This work may be distributed and/or modified under the
-% conditions of the LaTeX Project Public License version 1.3c,
-% available at http://www.latex-project.org/lppl/.
+% =============================================================================
+%  Sergio Pastor — Senior Backend Engineer — CV
+%  ATS-friendly single-column layout. Compile with pdflatex.
+% =============================================================================
+\documentclass[11pt,letterpaper]{article}
+
+% --- ATS compatibility: ensure text can be extracted from the PDF ---
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% --- Encoding ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% --- Layout ---
+\usepackage[hmargin=0.7in,vmargin=0.65in,noheadfoot]{geometry}
+\usepackage[parfill]{parskip}          % space between paragraphs (no indent)
+\usepackage{enumitem}                  % compact bullet lists
+\usepackage[hidelinks]{hyperref}       % clickable links, no visible borders
+\usepackage{xcolor}                    % accent colours
+\usepackage{titlesec}                  % section heading control
+
+% --- Font ---
+% Computer Modern (default) – universally available, ATS-safe, embedded in PDF
+% No extra font package needed; the default is optimal for ATS parsing.
+
+% --- ATS text extraction: use Latin Modern (vector fonts) for clean PDF output ---
+% Vector fonts ensure glyph-to-unicode mapping works reliably, avoiding the
+% broken character issues that bitmap (MF) fonts cause with ATS parsers.
+\usepackage{lmodern}
+\usepackage{cmap}   % PDF character mapping
+
+% --- Disable ligatures for ATS text extraction ---
+% The "fi", "fl", "ffi", etc. ligatures cause broken characters when ATS
+% parsers extract PDF text. This ensures every letter is independent.
+\usepackage{microtype}
+\microtypesetup{expansion=false}  % disable expansion (requires scalable fonts)
+\DisableLigatures{encoding = T1, family = *}
+
+% ---------------------------------------------------------------------------
+%  Custom commands
+% ---------------------------------------------------------------------------
+% Section heading: uppercase, small rule underneath
+\titleformat{\section}
+  {\Large\bfseries\uppercase}
+  {}
+  {0em}
+  {}
+  [\vspace{-0.4em}\rule{\textwidth}{0.5pt}\vspace{0.3em}]
+\titlespacing{\section}{0pt}{0.6em}{0.15em}
+
+% Compact bullet list
+\newlist{entrylist}{itemize}{1}
+\setlist[entrylist]{leftmargin=*,nosep,label=\textbullet,topsep=1pt,parsep=0.5pt,itemsep=0.5pt}
+
+% Experience entry: title | company | dates
+\newcommand{\resumeHeader}[3]{%
+  \noindent
+  \textbf{#1} \hfill \textit{#3} \\
+  \textsl{#2}%
+  \vspace{2pt}%
+}
+
+% Single-line skill grouping
+\newcommand{\skillgroup}[2]{%
+  \noindent\textbf{#1:} #2\vspace{2pt}%
+}
 
 
-\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
 
-% moderncv themes
-\moderncvstyle{classic}                             % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
-\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
-%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
-%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
-
-% character encoding
-\usepackage[utf8]{inputenc}                       % if you are not using xelatex ou lualatex, replace by the encoding you are using
-%\usepackage{CJKutf8}                              % if you need to use CJK to typeset your resume in Chinese, Japanese or Korean
-
-% adjust the page margins
-\usepackage[scale=0.75]{geometry}
-%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
-%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
-
-\usepackage[originalcommands]{ragged2e}
-\renewcommand*{\cvcomputer}[4]{%
-  \cvdoubleitem{#1}{\small\raggedright#2}{#3}{\small\raggedright#4}}
-
-% personal data
-\firstname{Julio Sergio E.}
-\familyname{\\ Pastor Tantale\'an}
-\title{Curriculum Vitae}                               % optional, remove / comment the line if not wanted
-\address{Jr. Cahuide \#115}{San Bartolome I Etapa, 2do Piso}{Santa Mar\'ia, Huaura, Per\'u}% optional, remove / comment the line if not wanted; the "postcode city" and and "country" arguments can be omitted or provided empty omitted or provided empty
-\phone[mobile]{(+51)~993~726~671}                   % optional, remove / comment the line if not wanted
-%\phone[fixed]{(01)~239~2068}                    % optional, remove / comment the line if not wanted
-%\phone[fax]{+3~(456)~789~012}                      % optional, remove / comment the line if not wanted
-\email{jsergiopastor@gmail.com}                               % optional, remove / comment the line if not wanted
-%\homepage{www.johndoe.com}                         % optional, remove / comment the line if not wanted
-%\extrainfo{additional information}                 % optional, remove / comment the line if not wanted
-\photo[64pt][0.4pt]{picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
-\quote{\itshape Nothing is impossible, the word itself says "I'm possible!" \\ \scshape \footnotesize Audrey Hepburn}                                 % optional, remove / comment the line if not wanted
-
-% to show numerical labels in the bibliography (default is to show no labels); only useful if you make citations in your resume
-%\makeatletter
-%\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}
-%\makeatother
-%\renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}% CONSIDER REPLACING THE ABOVE BY THIS
-
-% bibliography with mutiple entries
-%\usepackage{multibib}
-%\newcites{book,misc}{{Books},{Others}}
-%----------------------------------------------------------------------------------
-%            content
-%----------------------------------------------------------------------------------
+% ---------------------------------------------------------------------------
 \begin{document}
-%\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
-%-----       resume       ---------------------------------------------------------
-\makecvtitle
 
+% =========================================================================
+%  HEADER
+% =========================================================================
+\begin{center}
+  {\Huge\bfseries Sergio Pastor} \\[3pt]
+  {\large Senior Backend Engineer} \\[4pt]
+  {\small
+  (+51) 993\,726\,671 \quad $|$ \quad
+  \href{mailto:hello@sergio.pe}{hello@sergio.pe} \\[2pt]
+  \href{https://linkedin.com/in/sergio-pastor}{linkedin.com/in/sergio-pastor}
+  \quad $|$ \quad
+  \href{https://github.com/sergiopastan}{github.com/sergiopastan}}
+\end{center}
+
+\vspace{0.1em}
+
+% =========================================================================
+%  PROFESSIONAL SUMMARY
+% =========================================================================
+\section{Professional Summary}
+
+Senior Backend Engineer with 9+ years of experience designing and building
+scalable distributed systems in fintech and banking. Expertise across Java,
+Kotlin, Go, and Node.js with a strong track record of architecting
+microservice ecosystems, reducing system latencies by over 95\,\%, and leading
+cross-functional teams to deliver high-impact financial products. Deep
+experience in payments, lending, batch processing, and real-time data
+streaming at scale (Kafka, millions of transactions/day). Focused on building
+scalable, maintainable systems that drive business impact in high-growth
+fintech environments.
+
+% =========================================================================
+%  EXPERIENCE
+% =========================================================================
+\section{Experience}
+
+\resumeHeader{Rappi}{Senior Backend Developer}{Sep 2021 -- Present}
+\begin{entrylist}
+  \item
+    \textbf{Interfaces:} Engineered batch-processing microservices handling
+    millions of daily transactions across five countries (Colombia, Chile,
+    Brazil, Peru, Mexico) using Java, Kafka, and S3/SFTP pipelines.
+  \item
+    \textbf{Wallet-Home:} Led a complete redesign of the home and wallet
+    experience within tight deadlines, enabling dynamic campaigns, news cards,
+    and promotions tailored by country and user segments. Consolidated 10+
+    microservices, eliminating redundant calls and optimising data-aggregation
+    flows -- reducing aggregate response time from 15--20\,s to $<$1\,s (95+\%
+    improvement) and internal service latency from 900\,ms to 10\,ms.
+  \item
+    \textbf{Onboarding/KYC:} Built microservices for additional credit-card
+    onboarding and electronically signed document management within the loans
+    origination flow.
+  \item
+    \textbf{Financing:} Architected from scratch the personal loans, business
+    loans, and multi-loans product for RappiPay Colombia -- one of the
+    company's fastest-growing lending lines. Also developed credit-card debt
+    refinancing and installment-credit features.
+  \item
+    Mentored junior developers and led technical design reviews across
+    RappiPay teams, driving code quality and knowledge sharing.
+  \item
+    \textit{Stack:} Java, Kotlin, Go, Node.js, Kafka, PostgreSQL, MongoDB /
+    DocumentDB, AWS (EC2, RDS, S3), Kubernetes, Docker.
+\end{entrylist}
+
+\vspace{0.2em}
+\resumeHeader{Scotiabank}{Senior Software Engineer}{May -- Aug 2021}
+\begin{entrylist}
+  \item
+    Built from the ground up all backend services for the CrediScotia mobile
+    application -- a fully digital savings account and credit-card platform --
+    delivered in under a year with a lean team of 3-4 backend and
+    2 frontend engineers.
+  \item
+    Developed the Services Payment, Campaigns, and Mobile Recharge features.
+  \item
+    Monitored production incidents and drove reliability improvements.
+  \item
+    \textit{Stack:} Java, Spring Boot, DB2, WAS, Git, Jenkins.
+\end{entrylist}
+
+\vspace{0.2em}
+\resumeHeader{Avantica (assigned to Scotiabank)}
+  {Software Engineer III $\rightarrow$ Senior Software Engineer}{Sep 2019 -- Apr 2021}
+\begin{entrylist}
+  \item
+    Promoted to Senior while assigned to the Scotiabank Digital Factory.
+  \item
+    Adapted Scotiabank's existing APIs to a multi-tenant architecture,
+    enabling parallel development of CrediScotia services while maintaining
+    compatibility with the core banking platform.
+  \item
+    Served as API Coordinator, liaising with Architecture and Security teams
+    across Canada and Mexico.
+  \item
+    Conducted technical interviews and mentored new team members.
+  \item
+    \textit{Stack:} Java, Spring Boot, DB2, WAS, Gradle, SonarQube, Dynatrace.
+\end{entrylist}
+
+\vspace{0.2em}
+\resumeHeader{Infosys (assigned to Verizon)}
+  {Software Engineer}{Feb -- Sep 2019}
+\begin{entrylist}
+  \item
+    Full-stack development on an enterprise notifications platform with
+    rule-based conditions for email, SMS, and push notifications.
+  \item
+    Migrated backend and frontend applications from PCF to Kubernetes on AWS.
+  \item
+    Implemented CI/CD pipelines with Jenkins and Maven.
+  \item
+    \textit{Stack:} Java, Spring Boot, Node.js, Cloud Foundry, AWS, Apigee.
+\end{entrylist}
+
+\vspace{0.2em}
+\resumeHeader{Verizon Enterprise Solutions}{Software Engineer}{Dec 2016 -- Jan 2019}
+\begin{entrylist}
+  \item
+    Developed REST backend services for VEC, Feedback Tool, and the Customer
+    Experience platform.
+  \item
+    Received Performance Excellence Recognition at VES IT Speedathon 2.0.
+  \item
+    \textit{Stack:} Java~8, Spring Boot, Cloud Foundry, AWS (Lambda, EC2, RDS, S3), Apigee, Git.
+\end{entrylist}
+
+% =========================================================================
+%  SKILLS
+% =========================================================================
 \section{Skills}
 
-\subsection{Development}
-\cvcomputer{Languages}{Java, Kotlin, C++, Python}
-           {Web and Mobile}{HTML, CSS, JavaScript, Node.js, Java for Android}
-\cvcomputer{Frameworks}{Spring, Spring Boot, Express.js, Koa.js}
-           {Databases}{Oracle Database, IBM DB2, MySQL, Microsoft SQL Server, mongoDB}
-\cvcomputer{Metodologies}{Reactive Architecture, Domain Driven Design, Test Driven Development, OOP, Functional Programming}
-	   {Continuous Integration}{Git, Jenkins, Artifactory, SonarQube, Fortify, GitHub, GitLab, Bitbucket, Accurev}
+\skillgroup{Languages}{Java, Kotlin, Go, Python, JavaScript, TypeScript, Node.js}
+\skillgroup{Frameworks}{Spring Boot, Express.js, Koa.js}
+\skillgroup{Data \& Streaming}{Kafka, PostgreSQL, MongoDB, DocumentDB, DB2, MySQL, Oracle}
+\skillgroup{Cloud \& Infra}{AWS (EC2, RDS, Lambda, S3), Kubernetes, Docker, Cloud Foundry}
+\skillgroup{DevOps \& Tools}{Git, Jenkins, GitHub Actions, Gradle, Maven, SonarQube, Dynatrace}
 
-\subsection{Systems and Management Tools}
-\cvcomputer{Operating Systems}{GNU/Linux (Ubuntu, ElementaryOS), macOS, Windows}
-	   {Virtualization}{Docker, Oracle VirtualBox}
-
-\cvcomputer{Cloud}{AWS, Cloud Foundry, OpenShift, Heroku}
-	   {Management Tools}{Confluence, Jira, Dynatrace}
-
-\subsection{Office}
-\cvcomputer{Office}{LibreOffice, Microsoft Office}
-	   {Edition}{\LaTeX{}}
-
-
+% =========================================================================
+%  EDUCATION
+% =========================================================================
 \section{Education}
-\cventry{2012--2016}{Bachelor of Computer Engineering}{}{}{}{Jose Faustino Sanchez Carrion National University, Huacho, Peru.}  % arguments 3 to 6 can be left empty
 
-%\section{Master thesis}
-%\cvitem{title}{\emph{Title}}
-%\cvitem{supervisors}{Supervisors}
-%\cvitem{description}{Short thesis abstract}
+\noindent
+\textbf{Bachelor of Computer Engineering} \hfill 2012 -- 2016 \\
+Jos\'e Faustino S\'anchez Carri\'on National University, Huacho, Peru
 
-\section{Experience}
-%\subsection{Vocational}
-\cventry{May 2021--Present}{Senior Software Engineer}{Scotiabank}{San Isidro}{Per\'u}{ 
-Joined Scotiabank from Avantica as part of an InSourcing Process in the position of Senior Software Engineer.
-\begin{itemize}%
-\item Development of the Services Payment feature for CrediScotia.
-\item Refactor and development of features related to Campaigns for Scotiabank.
-\item Monitoring and analysis of errors and pain points.
-\end{itemize}}%
-\cventry{Jan 2021--Apr 2021}{Senior Software Engineer}{Avantica}{San Isidro}{Per\'u}{Client: Scotiabank Digital Factory. \newline{}
-Promoted by Avantica to the position of Senior Software Engineer while still assigned to Scotiabank Digital Factory.
-\begin{itemize}%
-\item Development of the Mobile Recharge feature for CrediScotia.
-\item Planning and participationin deployment process to production.
-\end{itemize}}%
-\cventry{Sep 2019--Dec 2020}{Software Engineer III}{Avantica}{San Isidro}{Per\'u}{Client: Scotiabank Digital Factory. \newline{}
-Worked ad a backend developer, here I was assigned to the Multibank/CrediScotia project, using technologies like Java, Spring Boot, DB2, WAS, Gradle, SonarQube, Dynatrace, Git. Some of the tasks I worked on were:\newline{}%
-%
-\begin{itemize}%
-\item Development of routers to transform the API from single-tenant to multi-tenant.
-\item Development of new features for the CrediScotia project.
-\item API Coordinator for the CrediScotia project.
-\item System design for new requirements.
-\item Meetings and coordination with Architecture and Security teams, working together with Canadian and Mexican teams.
-\item Conduct technical interviews for Avantica applicants.
-\end{itemize}}
-\cventry{Feb 2019--Sep 2019}{Software Engineer}{Infosys}{Miraflores}{Per\'u}{Client: Verizon Enterprise Solutions. \newline{}
-Work as a full-stack developer using technologies such as Java, Spring Boot, Maven, Git, GitLab, Node.js, Jenkins, Cloud Foundry, AWS, Apigee.\newline{}%
-%
-\begin{itemize}%
-\item Understand requirements, design solutions and implement features to an enterprise notifications platform solution where the customers are able to set rules with conditions to receive and send notifications via email, SMS and mobile push notifications.
-\item Coordinate with ATF/VTF features, estimations and demos at the end of each iteration.
-\item Migration of backend and frontend applications from PCF to Kubernettes on AWS.
-\item Implement CI/CD pipeline using tools such as Jenkins, Maven, etc.
-%\item Achievement 2, with sub-achievements:
-  %\begin{itemize}%
-  %\item Sub-achievement (a);
-  %\item Sub-achievement (b), with sub-sub-achievements (don't do this!);
-    %\begin{itemize}
-    %\item Sub-sub-achievement i;
-    %\item Sub-sub-achievement ii;
-    %\item Sub-sub-achievement iii;
-    %\end{itemize}
-  %\item Sub-achievement (c);
-  %\end{itemize}
-%\item Achievement 3.
-\end{itemize}}
-\cventry{Dec 2016--Jan 2019}{Software Engineer}{Verizon Enterprise Solutions}{Miraflores}{Per\'u}{Worked on projects such as VEC, Feedback Tool and the new Customer experience in charge of developing backend REST services using technologies such as Java 8, Spring Boot, Maven, Git, AccuRev, Cloud Foundry, AWS, Apigee.\newline{}%
-\newline{}%
-Detailed achievements:%
-\begin{itemize}%
-\item Performance Excellence Recognition - VES IT Speedathon 2.0.
-\item Innovation Recognition - Hygieia Speedathon.
-%\item Achievement 2, with sub-achievements:
-  %\begin{itemize}%
-  %\item Sub-achievement (a);
-  %\item Sub-achievement (b), with sub-sub-achievements (don't do this!);
-    %\begin{itemize}
-    %\item Sub-sub-achievement i;
-    %\item Sub-sub-achievement ii;
-    %\item Sub-sub-achievement iii;
-    %\end{itemize}
-  %\item Sub-achievement (c);
-  %\end{itemize}
-%\item Achievement 3.
-\end{itemize}}
-%\cventry{year--year}{Job title}{Employer}{City}{}{Description line 1\newline{}Description line 2}
-%\subsection{Miscellaneous}
-\cventry{Jan 2016--Nov 2016}{Software Engineer Intern}{HuahLabs}{Huacho}{Per\'u}{Dealing with programming problems while I was enjoying learning a lot of algorithms and techniques. \newline{}%
-Design desktop solutions for small businesses and maintain a Competitive Programming Platform.}
+\vspace{1pt}
+\begin{entrylist}
+  \item ACM-ICPC South America/South Region --- Honourable Mention (2013, 2014, 2015)
+  \item IEEEXtreme Programming Competition 7.0 \& 8.0 --- Honourable Mention
+\end{entrylist}
 
-\section{Training}
-\cventry{2020--October}{Cognitive Class}{IBM}{Lightbend}{}{Reactive Architecture: Reactive Microservices}
-\cventry{2020--September}{Cognitive Class}{IBM}{Lightbend}{}{Reactive Architecture: Domain Driven Design}
-\cventry{2020--August}{Cognitive Class}{IBM}{Lightbend}{}{Reactive Architecture: Introduction to Reactive Systems}
-\cventry{2014--August}{National University of Trujillo}{}{Trujillo}{Peru}{XXI National Congress of Students of Systems Engineering and Computing (XXI CONEISC)}
-\cventry{2014--March}{National University of Engineering}{}{Lima}{Peru}{Peruvian Training Camp UNI 2014}
-\cventry{2013--August}{National University of Engineering}{}{Lima}{Peru}{Peruvian Training Camp UNI 2013}
+% =========================================================================
+%  LANGUAGES & CERTIFICATIONS
+% =========================================================================
+\section{Languages \& Certifications}
 
-\section{Awards and accomplishments}
-%\cventry{2013--Octubre}{Concurso de Programaci\'on ENEISOFT 2013}{Universidad Nacional Mayor de San Marcos}{Lima, Per\'u}{}{}
-%\cventry{2014--Octubre}{Concurso de Programaci\'on ENEISOFT 2014}{Universidad Nacional Mayor de San Marcos}{Lima, Per\'u}{}{}
-%\cventry{2015--Octubre}{Concurso de Programaci\'on ENEISOFT 2015}{Universidad Nacional Mayor de San Marcos}{Lima, Per\'u}{}{}
-\cventry{2015--November}{International Collegiate Programming Contest (ACM-ICPC)}{South America/South Region}{ACM - Asocciation for Computer Machinery}{Sponsored by IBM}{Honorable Mention}
-\cventry{2014--November}{International Collegiate Programming Contest (ACM-ICPC)}{South America/South Region}{ACM - Asocciation for Computer Machinery}{Sponsored by IBM}{Honorable Mention}
-\cventry{2014--October}{IEEEXtreme Programming Competition 8.0}{Institute of Electrical and Electronics Engineers}{}{}{Honorable Mention}
-\cventry{2014--August}{Concurso de Programaci\'on XXI CONEISC}{National University of Trujillo}{Trujillo, Per\'u}{}{2nd place}
-\cventry{2013--November}{International Collegiate Programming Contest (ACM-ICPC)}{South America/South Region}{ACM - Asocciation for Computer Machinery}{Sponsored by IBM}{Honorable Mention}
-\cventry{2013--October}{IEEEXtreme Programming Competition 7.0}{Institute of Electrical and Electronics Engineers}{}{}{Honorable Mention}
-\cventry{2013--September}{IV Concurso Peruano de Programación - CPP 2013}{Lord of Sip\'an University}{Chiclayo, Per\'u}{}{4th place}
+\noindent
+\textbf{Spanish:} Native \quad $|$ \quad \textbf{English:} Professional working proficiency \\[2pt]
+\textbf{Certified ScrumMaster} (CSM\textregistered)
 
-\section{Foreign Languages}
-\cvitemwithcomment{Spanish}{Native}{}
-\cvitemwithcomment{English}{Professional working proficiency}{}
-%\cvitemwithcomment{Portugu\'es}{B\'asico}{Comment}
+% =========================================================================
+%  PROJECTS
+% =========================================================================
+\section{Projects}
 
-\section{Certification}
-\cvlistitem{Certified ScrumMaster\sffamily\textregistered  (CSM\sffamily\textregistered)}
+\noindent
+\textbf{Chatoo -- 2026 World Cup WhatsApp Bot} \hfill
+\href{https://mundial.sergio.pe}{mundial.sergio.pe} \\[2pt]
+Built a WhatsApp chatbot that delivers real-time goals, cards, penalties, and
+animated GIFs to group chats, plus automatic match results for world cup
+pools and contests.
 
-\section{Personal Interests}
-\cvitem{Algorithms}{Competitive Programming in sites like \href{https://www.topcoder.com/members/Elouan/}{TopCoder}, \href{http://codeforces.com/profile/Elouan}{Codeforces}./Problem Solving.}
-\cvitem{Research}{Artificial Inteligence, Machine Learning, Alzheimer Disease.}
-% \cvlistitem{Item 2}
-% \cvlistitem{Item 3. This item is particularly long and therefore normally spans over several lines. Did you notice the indentation when the line wraps?}
-% 
-% \section{Extra 2}
-% \cvlistdoubleitem{Item 1}{Item 4}
-% \cvlistdoubleitem{Item 2}{Item 5\cite{book1}}
-% \cvlistdoubleitem{Item 3}{Item 6. Like item 3 in the single column list before, this item is particularly long to wrap over several lines.}
-% 
-% \section{References}
-% \begin{cvcolumns}
-%   \cvcolumn{Category 1}{\begin{itemize}\item Person 1\item Person 2\item Person 3\end{itemize}}
-%   \cvcolumn{Category 2}{Amongst others:\begin{itemize}\item Person 1, and\item Person 2\end{itemize}(more upon request)}
-%   \cvcolumn[0.5]{All the rest \& some more}{\textit{That} person, and \textbf{those} also (all available upon request).}
-% \end{cvcolumns}
-% 
-% % Publications from a BibTeX file without multibib
-% %  for numerical labels: \renewcommand{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}% CONSIDER MERGING WITH PREAMBLE PART
-% %  to redefine the heading string ("Publications"): \renewcommand{\refname}{Articles}
-% \nocite{*}
-% \bibliographystyle{plain}
-% \bibliography{publications}                        % 'publications' is the name of a BibTeX file
-
-% Publications from a BibTeX file using the multibib package
-%\section{Publications}
-%\nocitebook{book1,book2}
-%\bibliographystylebook{plain}
-%\bibliographybook{publications}                   % 'publications' is the name of a BibTeX file
-%\nocitemisc{misc1,misc2,misc3}
-%\bibliographystylemisc{plain}
-%\bibliographymisc{publications}                   % 'publications' is the name of a BibTeX file
-
-\clearpage
-%-----       letter       ---------------------------------------------------------
-% recipient data
-%\recipient{Company Recruitment team}{Company, Inc.\\123 somestreet\\some city}
-%\date{January 01, 1984}
-%\opening{Dear Sir or Madam,}
-%\closing{Yours faithfully,}
-%\enclosure[Attached]{curriculum vit\ae{}}          % use an optional argument to use a string other than "Enclosure", or redefine \enclname
-%\makelettertitle
-%
-%Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis ullamcorper neque sit amet lectus facilisis sed luctus nisl iaculis. Vivamus at neque arcu, sed tempor quam. Curabitur pharetra tincidunt tincidunt. Morbi volutpat feugiat mauris, quis tempor neque vehicula volutpat. Duis tristique justo vel massa fermentum accumsan. Mauris ante elit, feugiat vestibulum tempor eget, eleifend ac ipsum. Donec scelerisque lobortis ipsum eu vestibulum. Pellentesque vel massa at felis accumsan rhoncus.
-%
-%Suspendisse commodo, massa eu congue tincidunt, elit mauris pellentesque orci, cursus tempor odio nisl euismod augue. Aliquam adipiscing nibh ut odio sodales et pulvinar tortor laoreet. Mauris a accumsan ligula. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse vulputate sem vehicula ipsum varius nec tempus dui dapibus. Phasellus et est urna, ut auctor erat. Sed tincidunt odio id odio aliquam mattis. Donec sapien nulla, feugiat eget adipiscing sit amet, lacinia ut dolor. Phasellus tincidunt, leo a fringilla consectetur, felis diam aliquam urna, vitae aliquet lectus orci nec velit. Vivamus dapibus varius blandit.
-%
-%Duis sit amet magna ante, at sodales diam. Aenean consectetur porta risus et sagittis. Ut interdum, enim varius pellentesque tincidunt, magna libero sodales tortor, ut fermentum nunc metus a ante. Vivamus odio leo, tincidunt eu luctus ut, sollicitudin sit amet metus. Nunc sed orci lectus. Ut sodales magna sed velit volutpat sit amet pulvinar diam venenatis.
-%
-%Albert Einstein discovered that $e=mc^2$ in 1905.
-%
-%\[ e=\lim_{n \to \infty} \left(1+\frac{1}{n}\right)^n \]
-%
-%\makeletterclosing
-
-%\clearpage\end{CJK*}                              % if you are typesetting your resume in Chinese using CJK; the \clearpage is required for fancyhdr to work correctly with CJK, though it kills the page numbering by making \lastpage undefined
 \end{document}
-
-
-%% end of file `template.tex'.
